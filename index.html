@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نخبة دلتا فورس موبايل - Delta Force Mobile Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #00ff88;
+            --secondary-color: #0066ff;
+            --accent-color: #ff6600;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --border-color: #333333;
+        }
+
+        .light-mode {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e5e5e5;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #dddddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a2e 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-primary);
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.1);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #2a2a3e 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .player-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #2a2a3e 100%);
+            margin: 10px 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .class-card {
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, #3a3a4e 100%);
+            margin: 10px 20px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .class-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #00cc6a 100%);
+            color: var(--bg-primary);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #0052cc 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #2a1a1a 0%, #3a2a2a 100%);
+            border: 2px solid var(--accent-color);
+            border-radius: 15px;
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #2a2a3e 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            max-width: 350px;
+            width: 90%;
+            animation: slideIn 0.3s ease;
+        }
+
+        .input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .nav-bar {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: scale(1.1);
+        }
+
+        .settings-section {
+            background: var(--bg-secondary);
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option.active {
+            border-color: white;
+            transform: scale(1.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #2a2a3e 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .copy-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary-color);
+            color: var(--bg-primary);
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            z-index: 1001;
+            animation: copyPulse 0.6s ease;
+        }
+
+        @keyframes copyPulse {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .trending-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .weapon-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            color: var(--bg-primary);
+        }
+
+        .loadout-code {
+            background: var(--bg-primary);
+            padding: 10px;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Homepage -->
+        <div id="homepage" class="page active">
+            <div class="header">
+                <div style="position: absolute; top: 20px; right: 20px;">
+                    <button class="back-btn" onclick="showSettings()" style="position: static; padding: 8px;">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+                <div class="logo orbitron">نخبة دلتا فورس موبايل</div>
+                <div class="subtitle">فئات الأسلحة النخبة</div>
+            </div>
+
+            <div class="settings-section" style="margin: 20px;">
+                <div style="position: relative;">
+                    <input type="text" id="searchInput" class="input" placeholder="🔍 البحث عن لاعب..." onkeyup="searchPlayers()" style="padding-right: 40px;">
+                    <i class="fas fa-search" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="playerCount">5</div>
+                    <div>Pro Players</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="classCount">23</div>
+                    <div>Total Classes</div>
+                </div>
+            </div>
+
+            <div id="adminPanel" class="admin-panel" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="color: var(--accent-color); margin: 0;">
+                        <i class="fas fa-shield-alt"></i> Admin Panel
+                    </h3>
+                    <button class="back-btn" onclick="logoutAdmin()" style="position: static; padding: 5px;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <button class="btn btn-primary" onclick="showAddPlayerModal()" style="margin-right: 10px;">
+                    <i class="fas fa-user-plus"></i> Add Player
+                </button>
+                <button class="btn btn-secondary" onclick="showSettings()">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+            </div>
+
+            <div id="playersList">
+                <!-- Players will be populated here -->
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-info-circle"></i> App Info
+                </h3>
+                <p><strong>Version:</strong> 1.0.0</p>
+                <p><strong>Developer:</strong> @sl88la</p>
+                <p style="margin-top: 10px; font-size: 14px; color: var(--text-secondary);">
+                    Follow on Instagram for updates and support
+                </p>
+            </div>
+        </div>
+
+        <!-- Player Page -->
+        <div id="playerPage" class="page">
+            <div class="nav-bar">
+                <button class="back-btn" onclick="showHomepage()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div id="playerTitle" class="orbitron" style="color: var(--primary-color); font-weight: 700;"></div>
+                <button class="back-btn" onclick="showSettings()">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+
+            <div id="playerAdminPanel" class="admin-panel" style="display: none;">
+                <button class="btn btn-primary" onclick="showAddClassModal()" style="margin-right: 10px;">
+                    <i class="fas fa-plus"></i> Add Class
+                </button>
+                <button class="btn btn-danger" onclick="deleteCurrentPlayer()">
+                    <i class="fas fa-trash"></i> Delete Player
+                </button>
+            </div>
+
+            <div id="classesList">
+                <!-- Classes will be populated here -->
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settingsPage" class="page">
+            <div class="nav-bar">
+                <button class="back-btn" onclick="showHomepage()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="orbitron" style="color: var(--primary-color); font-weight: 700;">Settings</div>
+                <div></div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-shield-alt"></i> Admin Mode
+                </h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span>Admin Access</span>
+                    <button class="btn btn-primary" onclick="showAdminLogin()" id="adminToggleBtn">
+                        <i class="fas fa-lock"></i> Login
+                    </button>
+                </div>
+                <div id="adminLogoutSection" style="display: none;">
+                    <button class="btn btn-danger" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> Logout Admin
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-language"></i> Language / اللغة
+                </h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span id="languageLabel">العربية</span>
+                    <button class="btn btn-primary" onclick="toggleLanguage()" id="languageToggleBtn">
+                        <i class="fas fa-globe"></i> English
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-moon"></i> Display Mode
+                </h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span>Dark Mode</span>
+                    <label style="position: relative; display: inline-block; width: 60px; height: 34px;">
+                        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()" style="opacity: 0; width: 0; height: 0;">
+                        <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px;">
+                            <span style="position: absolute; content: ''; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; transform: translateX(0);"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-palette"></i> Theme Colors
+                </h3>
+                <div class="color-picker">
+                    <div class="color-option active" style="background: #00ff88;" onclick="changeTheme('#00ff88')"></div>
+                    <div class="color-option" style="background: #ff6600;" onclick="changeTheme('#ff6600')"></div>
+                    <div class="color-option" style="background: #0066ff;" onclick="changeTheme('#0066ff')"></div>
+                    <div class="color-option" style="background: #ff0066;" onclick="changeTheme('#ff0066')"></div>
+                    <div class="color-option" style="background: #6600ff;" onclick="changeTheme('#6600ff')"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">
+                    <i class="fas fa-database"></i> Data Management
+                </h3>
+                <button class="btn btn-danger" onclick="clearAllData()">
+                    <i class="fas fa-trash-alt"></i> Clear All Data
+                </button>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="adminLoginModal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--accent-color); margin: 0;">
+                        <i class="fas fa-lock"></i> Admin Access
+                    </h3>
+                    <button class="back-btn" onclick="closeModal('adminLoginModal')" style="position: static; padding: 5px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <input type="password" id="adminCode" class="input" placeholder="Enter admin code">
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="checkAdminCode()" style="margin-right: 10px;">
+                        <i class="fas fa-key"></i> Unlock
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('adminLoginModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="addPlayerModal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary-color); margin: 0;">
+                        <i class="fas fa-user-plus"></i> Add New Player
+                    </h3>
+                    <button class="back-btn" onclick="closeModal('addPlayerModal')" style="position: static; padding: 5px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <input type="text" id="newPlayerName" class="input" placeholder="Player name">
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="addPlayer()" style="margin-right: 10px;">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('addPlayerModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="addClassModal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary-color); margin: 0;">
+                        <i class="fas fa-plus"></i> Add New Class
+                    </h3>
+                    <button class="back-btn" onclick="closeModal('addClassModal')" style="position: static; padding: 5px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <input type="text" id="newWeaponName" class="input" placeholder="Weapon name">
+                <input type="text" id="newLoadoutCode" class="input" placeholder="Loadout code">
+                <textarea id="newClassNotes" class="input" placeholder="Notes (optional)" rows="3"></textarea>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="addClass()" style="margin-right: 10px;">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('addClassModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="editPlayerModal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--accent-color); margin: 0;">
+                        <i class="fas fa-user-edit"></i> Edit Player
+                    </h3>
+                    <button class="back-btn" onclick="closeModal('editPlayerModal')" style="position: static; padding: 5px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <input type="text" id="editPlayerName" class="input" placeholder="Player name">
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="updatePlayer()" style="margin-right: 10px;">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('editPlayerModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="editClassModal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--accent-color); margin: 0;">
+                        <i class="fas fa-edit"></i> Edit Class
+                    </h3>
+                    <button class="back-btn" onclick="closeModal('editClassModal')" style="position: static; padding: 5px;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <input type="text" id="editWeaponName" class="input" placeholder="Weapon name">
+                <input type="text" id="editLoadoutCode" class="input" placeholder="Loadout code">
+                <textarea id="editClassNotes" class="input" placeholder="Notes (optional)" rows="3"></textarea>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" onclick="updateClass()" style="margin-right: 10px;">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('editClassModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let isAdminMode = false;
+        let currentPlayer = null;
+        let editingPlayerName = null;
+        let editingClassIndex = null;
+        let currentLanguage = 'ar'; // 'ar' for Arabic, 'en' for English
+        let searchQuery = '';
+        let appData = {
+            players: {
+                'Shroud': [
+                    { weapon: 'AK-74', code: 'AK74-PRO-001', notes: 'High damage, medium recoil control' },
+                    { weapon: 'M4A1', code: 'M4A1-ELITE-002', notes: 'Balanced assault rifle for all ranges' },
+                    { weapon: 'AWM', code: 'AWM-SNIPER-003', notes: 'One-shot headshot potential' }
+                ],
+                'NICKMERCS': [
+                    { weapon: 'MP5', code: 'MP5-RUSH-004', notes: 'Close quarters domination' },
+                    { weapon: 'SCAR-H', code: 'SCAR-HEAVY-005', notes: 'Heavy damage output' }
+                ],
+                'TimTheTatman': [
+                    { weapon: 'M249', code: 'M249-SUPPORT-006', notes: 'Suppressive fire specialist' },
+                    { weapon: 'Vector', code: 'VECTOR-CQB-007', notes: 'Ultra-fast fire rate' },
+                    { weapon: 'Kar98k', code: 'KAR98-PRECISION-008', notes: 'Classic sniper setup' }
+                ],
+                'DrDisrespect': [
+                    { weapon: 'AUG', code: 'AUG-TACTICAL-009', notes: 'Versatile combat rifle' },
+                    { weapon: 'P90', code: 'P90-AGGRESSIVE-010', notes: 'High mobility SMG' }
+                ],
+                'Ninja': [
+                    { weapon: 'FAMAS', code: 'FAMAS-BURST-011', notes: 'Burst fire excellence' },
+                    { weapon: 'UMP45', code: 'UMP45-CONTROL-012', notes: 'Controlled recoil SMG' },
+                    { weapon: 'Barrett', code: 'BARRETT-ELITE-013', notes: 'Anti-material sniper' }
+                ]
+            }
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('deltaForceProClasses');
+            if (saved) {
+                appData = JSON.parse(saved);
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('deltaForceProClasses', JSON.stringify(appData));
+            updateStats();
+        }
+
+        // Initialize app
+        function init() {
+            loadData();
+            renderPlayers();
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const playerCount = Object.keys(appData.players).length;
+            let classCount = 0;
+            Object.values(appData.players).forEach(classes => {
+                classCount += classes.length;
+            });
+            
+            document.getElementById('playerCount').textContent = playerCount;
+            document.getElementById('classCount').textContent = classCount;
+        }
+
+        // Search players function
+        function searchPlayers() {
+            searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            renderPlayers();
+        }
+
+        // Render players list
+        function renderPlayers() {
+            const playersList = document.getElementById('playersList');
+            playersList.innerHTML = '';
+
+            const filteredPlayers = Object.keys(appData.players).filter(playerName => 
+                playerName.toLowerCase().includes(searchQuery)
+            );
+
+            filteredPlayers.forEach((playerName, index) => {
+                const classCount = appData.players[playerName].length;
+                const isTrending = index < 2; // First 2 players are trending
+                
+                const playerCard = document.createElement('div');
+                playerCard.className = 'player-card';
+                playerCard.onclick = () => showPlayerPage(playerName);
+                
+                playerCard.innerHTML = `
+                    ${isTrending ? '<div class="trending-badge">🔥 TRENDING</div>' : ''}
+                    <div style="display: flex; align-items: center;">
+                        <div class="weapon-icon">
+                            <i class="fas fa-user-ninja"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">${playerName}</h3>
+                            <p style="color: var(--text-secondary); font-size: 14px;">${classCount} weapon classes</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            ${isAdminMode ? `<button class="back-btn" onclick="editPlayer('${playerName}'); event.stopPropagation();" style="position: static; padding: 8px; font-size: 16px;"><i class="fas fa-edit"></i></button>` : ''}
+                            <i class="fas fa-chevron-right" style="color: var(--primary-color);"></i>
+                        </div>
+                    </div>
+                `;
+                
+                playersList.appendChild(playerCard);
+            });
+
+            // Show no results message if needed
+            if (filteredPlayers.length === 0 && searchQuery) {
+                const noResults = document.createElement('div');
+                noResults.style.textAlign = 'center';
+                noResults.style.padding = '40px 20px';
+                noResults.style.color = 'var(--text-secondary)';
+                noResults.innerHTML = `
+                    <i class="fas fa-search" style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i>
+                    <p>لا توجد نتائج للبحث "${searchQuery}"</p>
+                `;
+                playersList.appendChild(noResults);
+            }
+        }
+
+        // Show player page
+        function showPlayerPage(playerName) {
+            currentPlayer = playerName;
+            document.getElementById('playerTitle').textContent = playerName;
+            document.getElementById('homepage').classList.remove('active');
+            document.getElementById('playerPage').classList.add('active');
+            
+            if (isAdminMode) {
+                document.getElementById('playerAdminPanel').style.display = 'block';
+            }
+            
+            renderClasses();
+        }
+
+        // Render classes for current player
+        function renderClasses() {
+            const classesList = document.getElementById('classesList');
+            classesList.innerHTML = '';
+            
+            if (!appData.players[currentPlayer]) return;
+            
+            appData.players[currentPlayer].forEach((classData, index) => {
+                const classCard = document.createElement('div');
+                classCard.className = 'class-card';
+                
+                classCard.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 15px;">
+                        <div class="weapon-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="color: var(--primary-color); font-weight: 600; margin-bottom: 5px;">${classData.weapon}</h4>
+                            <div class="loadout-code">${classData.code}</div>
+                            ${classData.notes ? `<p style="color: var(--text-secondary); font-size: 14px; margin-top: 10px;">${classData.notes}</p>` : ''}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="copyCode('${classData.code}')" style="flex: 1;">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                        ${isAdminMode ? `
+                            <button class="btn btn-secondary" onclick="editClass(${index})" style="margin-right: 5px;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteClass(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                
+                classesList.appendChild(classCard);
+            });
+        }
+
+        // Copy loadout code
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                showCopyNotification();
+            });
+        }
+
+        // Show copy notification
+        function showCopyNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'copy-notification';
+            notification.innerHTML = '<i class="fas fa-check"></i> Code Copied!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 600);
+        }
+
+        // Show homepage
+        function showHomepage() {
+            document.getElementById('playerPage').classList.remove('active');
+            document.getElementById('settingsPage').classList.remove('active');
+            document.getElementById('homepage').classList.add('active');
+            currentPlayer = null;
+        }
+
+        // Show settings
+        function showSettings() {
+            document.getElementById('homepage').classList.remove('active');
+            document.getElementById('settingsPage').classList.add('active');
+        }
+
+        // Admin functions
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.getElementById('adminCode').focus();
+        }
+
+        function checkAdminCode() {
+            const code = document.getElementById('adminCode').value;
+            if (code === 'Saiffars90@orenos$$18iqqu2@ss12i') {
+                isAdminMode = true;
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminToggleBtn').innerHTML = '<i class="fas fa-check"></i> Active';
+                document.getElementById('adminLogoutSection').style.display = 'block';
+                closeModal('adminLoginModal');
+                document.getElementById('adminCode').value = '';
+                
+                // Show admin panels if on player page
+                if (currentPlayer) {
+                    document.getElementById('playerAdminPanel').style.display = 'block';
+                    renderClasses(); // Re-render to show delete buttons
+                }
+                renderPlayers(); // Re-render to show edit buttons
+            } else {
+                alert('❌ Invalid admin code!');
+            }
+        }
+
+        function showAddPlayerModal() {
+            document.getElementById('addPlayerModal').classList.add('active');
+            document.getElementById('newPlayerName').focus();
+        }
+
+        function addPlayer() {
+            const name = document.getElementById('newPlayerName').value.trim();
+            if (name && !appData.players[name]) {
+                appData.players[name] = [];
+                saveData();
+                renderPlayers();
+                closeModal('addPlayerModal');
+                document.getElementById('newPlayerName').value = '';
+            } else {
+                alert('❌ Player name is empty or already exists!');
+            }
+        }
+
+        function showAddClassModal() {
+            document.getElementById('addClassModal').classList.add('active');
+            document.getElementById('newWeaponName').focus();
+        }
+
+        function addClass() {
+            const weapon = document.getElementById('newWeaponName').value.trim();
+            const code = document.getElementById('newLoadoutCode').value.trim();
+            const notes = document.getElementById('newClassNotes').value.trim();
+            
+            if (weapon && code) {
+                appData.players[currentPlayer].push({
+                    weapon: weapon,
+                    code: code,
+                    notes: notes
+                });
+                saveData();
+                renderClasses();
+                closeModal('addClassModal');
+                
+                // Clear form
+                document.getElementById('newWeaponName').value = '';
+                document.getElementById('newLoadoutCode').value = '';
+                document.getElementById('newClassNotes').value = '';
+            } else {
+                alert('❌ Weapon name and loadout code are required!');
+            }
+        }
+
+        function deleteClass(index) {
+            if (confirm('🗑️ Delete this weapon class?')) {
+                appData.players[currentPlayer].splice(index, 1);
+                saveData();
+                renderClasses();
+            }
+        }
+
+        function deleteCurrentPlayer() {
+            if (confirm(`🗑️ Delete player "${currentPlayer}" and all their classes?`)) {
+                delete appData.players[currentPlayer];
+                saveData();
+                showHomepage();
+                renderPlayers();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminMode = false;
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('playerAdminPanel').style.display = 'none';
+            document.getElementById('adminToggleBtn').innerHTML = '<i class="fas fa-lock"></i> Login';
+            document.getElementById('adminLogoutSection').style.display = 'none';
+            
+            // Re-render to hide edit buttons
+            renderPlayers();
+            if (currentPlayer) {
+                renderClasses();
+            }
+        }
+
+        function editPlayer(playerName) {
+            editingPlayerName = playerName;
+            document.getElementById('editPlayerName').value = playerName;
+            document.getElementById('editPlayerModal').classList.add('active');
+            document.getElementById('editPlayerName').focus();
+        }
+
+        function updatePlayer() {
+            const newName = document.getElementById('editPlayerName').value.trim();
+            if (newName && newName !== editingPlayerName && !appData.players[newName]) {
+                // Move player data to new name
+                appData.players[newName] = appData.players[editingPlayerName];
+                delete appData.players[editingPlayerName];
+                
+                // Update current player if we're viewing this player
+                if (currentPlayer === editingPlayerName) {
+                    currentPlayer = newName;
+                    document.getElementById('playerTitle').textContent = newName;
+                }
+                
+                saveData();
+                renderPlayers();
+                closeModal('editPlayerModal');
+                editingPlayerName = null;
+            } else if (newName === editingPlayerName) {
+                closeModal('editPlayerModal');
+                editingPlayerName = null;
+            } else {
+                alert('❌ Player name is empty or already exists!');
+            }
+        }
+
+        function editClass(index) {
+            editingClassIndex = index;
+            const classData = appData.players[currentPlayer][index];
+            document.getElementById('editWeaponName').value = classData.weapon;
+            document.getElementById('editLoadoutCode').value = classData.code;
+            document.getElementById('editClassNotes').value = classData.notes || '';
+            document.getElementById('editClassModal').classList.add('active');
+            document.getElementById('editWeaponName').focus();
+        }
+
+        function updateClass() {
+            const weapon = document.getElementById('editWeaponName').value.trim();
+            const code = document.getElementById('editLoadoutCode').value.trim();
+            const notes = document.getElementById('editClassNotes').value.trim();
+            
+            if (weapon && code) {
+                appData.players[currentPlayer][editingClassIndex] = {
+                    weapon: weapon,
+                    code: code,
+                    notes: notes
+                };
+                saveData();
+                renderClasses();
+                closeModal('editClassModal');
+                editingClassIndex = null;
+            } else {
+                alert('❌ Weapon name and loadout code are required!');
+            }
+        }
+
+        // Theme functions
+        function changeTheme(color) {
+            document.documentElement.style.setProperty('--primary-color', color);
+            
+            // Update active color picker
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Save theme preference
+            localStorage.setItem('deltaForceTheme', color);
+        }
+
+        // Toggle language function
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('deltaForceLanguage', currentLanguage);
+            updateLanguageUI();
+        }
+
+        // Update language UI
+        function updateLanguageUI() {
+            if (currentLanguage === 'ar') {
+                document.getElementById('languageLabel').textContent = 'العربية';
+                document.getElementById('languageToggleBtn').innerHTML = '<i class="fas fa-globe"></i> English';
+                document.body.style.direction = 'rtl';
+            } else {
+                document.getElementById('languageLabel').textContent = 'English';
+                document.getElementById('languageToggleBtn').innerHTML = '<i class="fas fa-globe"></i> العربية';
+                document.body.style.direction = 'ltr';
+            }
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('deltaForceTheme');
+            if (savedTheme) {
+                changeTheme(savedTheme);
+            }
+            
+            // Load dark mode preference
+            const isDarkMode = localStorage.getItem('deltaForceDarkMode') !== 'false';
+            document.getElementById('darkModeToggle').checked = isDarkMode;
+            if (!isDarkMode) {
+                document.body.classList.add('light-mode');
+                updateToggleStyle(false);
+            }
+
+            // Load language preference
+            const savedLanguage = localStorage.getItem('deltaForceLanguage');
+            if (savedLanguage) {
+                currentLanguage = savedLanguage;
+                updateLanguageUI();
+            }
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = document.getElementById('darkModeToggle').checked;
+            if (isDarkMode) {
+                document.body.classList.remove('light-mode');
+            } else {
+                document.body.classList.add('light-mode');
+            }
+            updateToggleStyle(isDarkMode);
+            localStorage.setItem('deltaForceDarkMode', isDarkMode);
+        }
+
+        // Update toggle switch style
+        function updateToggleStyle(isDark) {
+            const toggle = document.getElementById('darkModeToggle').nextElementSibling;
+            const slider = toggle.querySelector('span:last-child');
+            if (isDark) {
+                toggle.style.backgroundColor = 'var(--primary-color)';
+                slider.style.transform = 'translateX(26px)';
+            } else {
+                toggle.style.backgroundColor = '#ccc';
+                slider.style.transform = 'translateX(0)';
+            }
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('⚠️ This will delete ALL players and classes. Are you sure?')) {
+                localStorage.removeItem('deltaForceProClasses');
+                appData.players = {};
+                renderPlayers();
+                updateStats();
+                showHomepage();
+            }
+        }
+
+        // Modal functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+            
+            // Enter key shortcuts for forms
+            if (e.key === 'Enter') {
+                if (document.getElementById('adminLoginModal').classList.contains('active')) {
+                    checkAdminCode();
+                } else if (document.getElementById('addPlayerModal').classList.contains('active')) {
+                    addPlayer();
+                } else if (document.getElementById('addClassModal').classList.contains('active')) {
+                    addClass();
+                } else if (document.getElementById('editPlayerModal').classList.contains('active')) {
+                    updatePlayer();
+                } else if (document.getElementById('editClassModal').classList.contains('active')) {
+                    updateClass();
+                }
+            }
+        });
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            loadTheme();
+            
+            // Initialize toggle style after a short delay
+            setTimeout(() => {
+                const isDarkMode = localStorage.getItem('deltaForceDarkMode') !== 'false';
+                updateToggleStyle(isDarkMode);
+            }, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'963fa690851299f8',t:'MTc1MzMyMDYwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
